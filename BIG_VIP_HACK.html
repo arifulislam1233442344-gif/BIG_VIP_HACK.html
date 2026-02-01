@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BIG VIP HACK (DEMO)</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --card:#121735; --neon:#00ffd5; --red:#ff3b3b; --green:#2bff88;
+  }
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+  body{margin:0;background:#000}
+  /* Overlay */
+  #overlay{
+    position:fixed; left:20px; top:20px; width:260px;
+    background:linear-gradient(180deg,#0f1430,#0a0f22);
+    border-radius:14px; box-shadow:0 0 18px rgba(0,255,213,.35);
+    border:1px solid rgba(0,255,213,.4);
+    color:#e9f7ff; user-select:none;
+  }
+  #hdr{
+    padding:10px 12px; cursor:move;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(0,0,0,.35); border-radius:14px 14px 0 0;
+  }
+  #lights{display:flex; gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;
+    animation:blink 1.2s infinite alternate}
+  .d1{background:#ff3b3b; animation-delay:0s}
+  .d2{background:#ffe600; animation-delay:.2s}
+  .d3{background:#2bff88; animation-delay:.4s}
+  @keyframes blink{to{opacity:.3; box-shadow:0 0 10px currentColor}}
+  #card{padding:12px}
+  .row{display:flex; justify-content:space-between; margin:6px 0}
+  .pill{padding:4px 8px;border-radius:999px;font-weight:700}
+  .small{background:#2a3cff}
+  .big{background:#ff7a00}
+  .num{font-size:28px;font-weight:900}
+  .red{color:var(--red)} .green{color:var(--green)}
+  .btn{width:100%;margin-top:8px;padding:8px;border-radius:10px;
+    background:linear-gradient(90deg,#00ffd5,#2bff88);
+    border:0;color:#001; font-weight:900}
+  /* Login */
+  #login{
+    position:fixed; inset:0; background:#000a; display:flex; align-items:center; justify-content:center;
+  }
+  #loginBox{
+    width:280px;background:#0f1430;border-radius:14px;padding:14px;color:#fff;
+    box-shadow:0 0 18px rgba(0,255,213,.35)
+  }
+  input{width:100%;padding:10px;border-radius:10px;border:1px solid #2bff88;background:#020614;color:#e9f7ff}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div id="loginBox">
+    <h3>VIP LOGIN</h3>
+    <input id="pass" type="password" placeholder="Password"/>
+    <button class="btn" onclick="login()">LOGIN</button>
+  </div>
+</div>
+
+<div id="overlay" hidden>
+  <div id="hdr">
+    <b>BIG VIP HACK</b>
+    <div id="lights"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+  </div>
+  <div id="card">
+    <div class="row"><span>Last Result</span><span id="last" class="pill small">SMALL</span></div>
+    <div class="row"><span>Rule</span><span>1× SMALL → BIG (Trend)</span></div>
+    <div class="row"><span>Next Hint</span><span id="hint" class="pill big">BIG</span></div>
+    <div class="row"><span>Color</span><span id="color" class="red">RED</span></div>
+    <div class="row"><span>Number</span><span id="num" class="num red">9</span></div>
+    <button class="btn" onclick="toggle()">Toggle Last</button>
+  </div>
+</div>
+
+<script>
+/* Security: no storage, no network, no data exfiltration */
+(function(){
+  const PASSWORD="Viphack3";
+  const login=()=> {
+    if(document.getElementById('pass').value===PASSWORD){
+      document.getElementById('login').style.display='none';
+      document.getElementById('overlay').hidden=false;
+    }
+  };
+  window.login=login;
+
+  // Demo analysis logic: if last is SMALL once, hint BIG
+  let lastSmall=true;
+  function render(){
+    const last=document.getElementById('last');
+    const hint=document.getElementById('hint');
+    const color=document.getElementById('color');
+    const num=document.getElementById('num');
+    if(lastSmall){
+      last.textContent="SMALL"; last.className="pill small";
+      hint.textContent="BIG"; hint.className="pill big";
+      color.textContent="RED"; color.className="red";
+      num.textContent="9"; num.className="num red";
+    }else{
+      last.textContent="BIG"; last.className="pill big";
+      hint.textContent="SMALL"; hint.className="pill small";
+      color.textContent="GREEN"; color.className="green";
+      num.textContent="1"; num.className="num green";
+    }
+  }
+  window.toggle=()=>{ lastSmall=!lastSmall; render(); };
+  render();
+
+  // Draggable
+  const box=document.getElementById('overlay');
+  const hdr=document.getElementById('hdr');
+  let ox=0, oy=0, drag=false;
+  hdr.onpointerdown=e=>{drag=true; ox=e.clientX-box.offsetLeft; oy=e.clientY-box.offsetTop;};
+  window.onpointerup=()=>drag=false;
+  window.onpointermove=e=>{ if(drag){ box.style.left=(e.clientX-ox)+'px'; box.style.top=(e.clientY-oy)+'px'; }};
+})();
+</script>
+</body>
+</html>
